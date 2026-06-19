@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ספירה לאחור לחתונה</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+Upright:wght@300;400;500&family=Inter:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0D0D0D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Petals */
+    .petals-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .petal {
+      position: absolute; top: -30px;
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+      100% { transform: translateY(105vh) rotate(500deg); opacity: 0; }
+    }
+
+    /* Layout */
+    .page {
+      position: relative; z-index: 1;
+      width: min(700px, 96vw);
+      padding: clamp(40px, 8vw, 80px) clamp(28px, 7vw, 72px);
+      text-align: center;
+    }
+
+    /* Header */
+    .eyebrow {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: .28em;
+      color: #B8976A;
+      margin-bottom: 14px;
+    }
+
+    .title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      font-weight: 300;
+      color: #F5EFE6;
+      line-height: 1.1;
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+    .title em {
+      font-family: 'Cormorant', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: #D4A96A;
+      letter-spacing: .06em;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: #6B6260;
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+
+    .date-line {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: .82rem;
+      letter-spacing: .22em;
+      color: #6B6260;
+      text-transform: uppercase;
+      margin-bottom: 56px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(20px, 5vw, 52px);
+      direction: ltr;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .unit-num {
+      font-family: 'Cormorant Upright', serif;
+      font-size: clamp(3.8rem, 13vw, 6rem);
+      font-weight: 300;
+      color: #F5EFE6;
+      line-height: 1;
+      min-width: 1.8ch;
+      text-align: center;
+      letter-spacing: -.02em;
+    }
+
+    .unit-label {
+      font-family: 'Cormorant', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: .85rem;
+      letter-spacing: .18em;
+      color: #B8976A;
+    }
+
+    .sep {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      font-weight: 300;
+      color: rgba(184,151,106,.25);
+      line-height: 1;
+      margin-top: .08em;
+      user-select: none;
+    }
+
+    /* Bottom rule */
+    .rule {
+      margin: 56px auto 0;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #B8976A, transparent);
+    }
+
+    .tagline {
+      margin-top: 20px;
+      font-family: 'Cormorant', serif;
+      font-style: italic;
+      font-size: .9rem;
+      color: #3E3A38;
+      letter-spacing: .06em;
+    }
+
+    /* Arrived */
+    .arrived {
+      font-family: 'Cormorant', serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #D4A96A;
+      padding: 30px 0;
+      letter-spacing: .06em;
+    }
+  </style>
+</head>
+<body>
+
+<div class="petals-wrap" id="petals"></div>
+
+<div class="page">
+  <p class="eyebrow">חתונה</p>
+  <h1 class="title"><em>שמוליק פנט</em> &amp; <em>הדס פרדס</em></h1>
+  <p class="subtitle">עוד מעט — יום החתונה</p>
+  <p class="date-line">17.03.2027</p>
+
+  <div id="countdownWrap">
+    <div class="countdown">
+      <div class="unit">
+        <span class="unit-num" id="days">--</span>
+        <span class="unit-label">ימים</span>
+      </div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <span class="unit-num" id="hours">--</span>
+        <span class="unit-label">שעות</span>
+      </div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <span class="unit-num" id="mins">--</span>
+        <span class="unit-label">דקות</span>
+      </div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <span class="unit-num" id="secs">--</span>
+        <span class="unit-label">שניות</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <p class="tagline">כל רגע — זיכרון לנצח</p>
+</div>
+
+<script>
+  /* Petals */
+  const colors = ['#3D1F20','#5C2E2E','#7A3B3B','#4A2828','#6B3535'];
+  const wrap = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const sz = 7 + Math.random() * 9;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${sz}px; height:${sz*1.4}px;
+      animation-duration:${9+Math.random()*12}s;
+      animation-delay:${Math.random()*16}s;
+    `;
+    wrap.appendChild(p);
+  }
+
+  /* Countdown — target: 17 March 2027 */
+  const TARGET = new Date('2027-03-17T00:00:00');
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+
+  function tick() {
+    const diff = TARGET - new Date();
+    if (diff <= 0) {
+      document.getElementById('countdownWrap').innerHTML =
+        '<p class="arrived">🎊 מזל טוב! היום המיוחד הגיע! 🎊</p>';
+      return;
+    }
+    document.getElementById('days').textContent  = Math.floor(diff / 86400000);
+    document.getElementById('hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
